@@ -469,6 +469,74 @@ class QuickCheckout extends DTO implements QuickCheckoutInterface
      */
     protected ?string $detail5_text = null;
 
+    /***
+     * A unique identifier representing the combination of your merchant account and the website from which
+     * you're redirecting the customer to the Skrill Quick Checkout
+     * Is required ONLY for MyBank payments
+     * 
+     * @required false
+     * @max-length 50
+     */
+    protected ?int $website_id = null;
+
+    /**
+     * Needed in case if you want to redirect user to a specific payment method
+     * 
+     * @required false
+     * @max-length 100
+     */
+    protected ?string $payment_methods = null;
+
+    /**
+     * IBAN that will be passed to the provider.
+     * 
+     * @required false
+     * @max-length 28
+     */
+    protected ?string $iban = null;
+
+    /**
+     * URL to which the customer is returned if the transaction is not confirmed by the provider.
+     * 
+     * @required false
+     * @max-length 240
+     */
+    protected ?string $pending_url = null;
+
+    /**
+     * The nationality of the customer 
+     * 
+     * @required false
+     * @max-length 50
+     */
+    protected ?string $nationality = null;
+
+    /**
+     * Customer id on the merchant's end
+     * 
+     * @required false
+     * @max-length 50
+     */
+    protected ?int $merchant_client_id  = null;
+
+    /**
+     * Verification level of the Client with the Merchant.
+     * 
+     * @required false
+     * @max-length 1
+     * Allowed values:
+     *   0 – not verified
+     *   1 – verified with documents
+     */
+    protected int $merchant_client_kyc_level = 0;
+
+    /**
+     * Bank ID obtained from the Bank API
+     * 
+     * @required false
+     */
+    protected ?string $bank = null;
+
     public function getPayToEmail(): string
     {
         return $this->pay_to_email;
@@ -732,6 +800,46 @@ class QuickCheckout extends DTO implements QuickCheckoutInterface
     public function getDetail5Text(): ?string
     {
         return $this->detail5_text;
+    }
+
+    public function getWebsiteId(): ?int
+    {
+        return $this->website_id;
+    }
+
+    public function getPaymentMethods(): ?string
+    {
+        return $this->payment_methods;
+    }
+
+    public function getIban(): ?string
+    {
+        return $this->iban;
+    }
+
+    public function getPendingUrl(): ?string
+    {
+        return $this->pending_url;
+    }
+
+    public function getNationality(): ?string
+    {
+        return $this->nationality;
+    }
+
+    public function getMerchantClientId(): ?int
+    {
+        return $this->merchant_client_id;
+    }
+
+    public function getMerchantClientKycLevel(): int
+    {
+        return $this->merchant_client_kyc_level;
+    }
+
+    public function getBank(): ?string
+    {
+        return $this->bank;
     }
 
     public function setPayToEmail(string $pay_to_email): self
@@ -1101,6 +1209,62 @@ class QuickCheckout extends DTO implements QuickCheckoutInterface
     public function setDetail5Text(?string $detail5_text): self
     {
         $this->detail5_text = $detail5_text;
+
+        return $this;
+    }
+
+    public function setWebsiteId(?int $website_id): self
+    {
+        $this->website_id = $website_id;
+
+        return $this;
+    }
+
+    public function setPaymentMethods(?string $payment_methods): self
+    {
+        $this->payment_methods = $payment_methods;
+
+        return $this;
+    }
+
+    public function setIban(?string $iban): self
+    {
+        $this->iban = $iban;
+
+        return $this;
+    }
+
+    public function setPendingUrl(?string $pending_url): self
+    {
+        $this->pending_url = $pending_url;
+
+        return $this;
+    }
+
+    public function setNationality(?string $nationality): self
+    {
+        $this->nationality = $nationality;
+
+        return $this;
+    }
+
+    public function setMerchantClientId(?int $merchant_client_id): self
+    {
+        $this->merchant_client_id = $merchant_client_id;
+
+        return $this;
+    }
+
+    public function setMerchantClientKycLevel(int $merchant_client_kyc_level): self
+    {
+        $this->merchant_client_kyc_level = $merchant_client_kyc_level;
+
+        return $this;
+    }
+
+    public function setBank(?string $bank): self
+    {
+        $this->bank = $bank;
 
         return $this;
     }
