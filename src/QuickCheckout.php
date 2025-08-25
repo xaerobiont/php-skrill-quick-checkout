@@ -530,12 +530,13 @@ class QuickCheckout extends DTO implements QuickCheckoutInterface
 
     /**
      * Verification level of the Client with the Merchant.
+     * Allowed values:
+     *   0 => not verified
+     *   1 => verified with documents
      * 
      * @required false
+     * @default 0
      * @max-length 1
-     * Allowed values:
-     *   0 – not verified
-     *   1 – verified with documents
      */
     protected int $merchant_client_kyc_level = 0;
 
@@ -545,7 +546,6 @@ class QuickCheckout extends DTO implements QuickCheckoutInterface
      * @required false
      */
     protected ?string $bank = null;
-
 
     /**
      * Customer’s place of birth (City) 
@@ -574,14 +574,15 @@ class QuickCheckout extends DTO implements QuickCheckoutInterface
 
     /**
      * Consent to access bank account details
+     * Allowed values:
+     *   0 => no consent
+     *   1 => consent given
      * 
      * @required false
+     * @default 0
      * @max-length 1
-     * Allowed values:
-     *   0 – no consent
-     *   1 – consent given
      */
-    protected ?int $bank_account_access_consent = null;
+    protected ?int $bank_account_access_consent = 0;
 
     public function getPayToEmail(): string
     {
