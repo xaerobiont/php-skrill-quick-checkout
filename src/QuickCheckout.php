@@ -480,7 +480,8 @@ class QuickCheckout extends DTO implements QuickCheckoutInterface
     protected ?int $website_id = null;
 
     /**
-     * Needed in case if you want to redirect user to a specific payment method
+     * This is a comma-separated list of payment methods that you want to be available to the customer.
+     * If you pass single payment, customer may be redirected to the payment provider's page
      * 
      * @required false
      * @max-length 100
@@ -494,6 +495,14 @@ class QuickCheckout extends DTO implements QuickCheckoutInterface
      * @max-length 28
      */
     protected ?string $iban = null;
+
+    /**
+     * Account Number that will be passed to the provider
+     * 
+     * @required false
+     * @max-length 8
+     */
+    protected ?int $account_num = null;
 
     /**
      * URL to which the customer is returned if the transaction is not confirmed by the provider.
@@ -536,6 +545,43 @@ class QuickCheckout extends DTO implements QuickCheckoutInterface
      * @required false
      */
     protected ?string $bank = null;
+
+
+    /**
+     * Customer’s place of birth (City) 
+     * 
+     * @required false
+     * @max-length 50
+     */
+    protected ?string $place_of_birth = null;
+
+    /**
+     * Date of account registration of the Client with the Merchant in a date-time format with a time-zone in the
+     * ISO-8601 standard.
+     * 
+     * @required false
+     * @example 2016-08-22T14:30:24+02:00
+     */
+    protected ?string $merchant_client_registration_data = null;
+
+    /**
+     * Sort Code that will be passed to the provider
+     * 
+     * @required false
+     * @max-length 6
+     */
+    protected ?int $bank_code = null;
+
+    /**
+     * Consent to access bank account details
+     * 
+     * @required false
+     * @max-length 1
+     * Allowed values:
+     *   0 – no consent
+     *   1 – consent given
+     */
+    protected ?int $bank_account_access_consent = null;
 
     public function getPayToEmail(): string
     {
@@ -817,6 +863,11 @@ class QuickCheckout extends DTO implements QuickCheckoutInterface
         return $this->iban;
     }
 
+    public function getAccountNum(): ?int
+    {
+        return $this->account_num;
+    }
+
     public function getPendingUrl(): ?string
     {
         return $this->pending_url;
@@ -840,6 +891,26 @@ class QuickCheckout extends DTO implements QuickCheckoutInterface
     public function getBank(): ?string
     {
         return $this->bank;
+    }
+
+    public function getPlaceOfBirth(): ?string
+    {
+        return $this->place_of_birth;
+    }
+
+    public function getMerchantClientRegistrationData(): ?string
+    {
+        return $this->merchant_client_registration_data;
+    }
+
+    public function getBankCode(): ?int
+    {
+        return $this->bank_code;
+    }
+
+    public function getBankAccountAccessConsent(): ?int
+    {
+        return $this->bank_account_access_consent;
     }
 
     public function setPayToEmail(string $pay_to_email): self
@@ -1234,6 +1305,13 @@ class QuickCheckout extends DTO implements QuickCheckoutInterface
         return $this;
     }
 
+    public function setAccountNum(?int $account_num): self
+    {
+        $this->account_num = $account_num;
+
+        return $this;
+    }
+
     public function setPendingUrl(?string $pending_url): self
     {
         $this->pending_url = $pending_url;
@@ -1265,6 +1343,34 @@ class QuickCheckout extends DTO implements QuickCheckoutInterface
     public function setBank(?string $bank): self
     {
         $this->bank = $bank;
+
+        return $this;
+    }
+
+    public function setPlaceOfBirth(?string $place_of_birth): self
+    {
+        $this->place_of_birth = $place_of_birth;
+
+        return $this;
+    }
+
+    public function setMerchantClientRegistrationData(?string $merchant_client_registration_data): self
+    {
+        $this->merchant_client_registration_data = $merchant_client_registration_data;
+
+        return $this;
+    }
+
+    public function setBankCode(?int $bank_code): self
+    {
+        $this->bank_code = $bank_code;
+
+        return $this;
+    }
+
+    public function setBankAccountAccessConsent(?int $bank_account_access_consent): self
+    {
+        $this->bank_account_access_consent = $bank_account_access_consent;
 
         return $this;
     }
